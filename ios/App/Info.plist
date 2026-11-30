@@ -1,11 +1,11 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>vi</string>
 	<key>CFBundleDisplayName</key>
-	<string>PCMxMaxGod</string>
+	<string>maxgod</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -13,7 +13,9 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>$(PRODUCT_NAME)</string>
+	<string>maxgod</string>
+	<key>CFBundleIconName</key>
+	<string>AppIcon</string>
 	<key>CFBundlePackageType</key>
 	<string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
 	<key>CFBundleShortVersionString</key>
@@ -45,7 +47,7 @@
 	<key>UIUserInterfaceStyle</key>
 	<string>Dark</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>PCMxMaxGod tìm PC trong cùng mạng WiFi để gửi hình ảnh màn hình.</string>
+	<string>PCMxMaxGod tÃ¬m PC trong cÃ¹ng máº¡ng WiFi Ä‘á»ƒ gá»­i hÃ¬nh áº£nh mÃ n hÃ¬nh.</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_pcmxmaxgod._tcp</string>

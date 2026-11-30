@@ -1,4 +1,4 @@
-# XcodeGen spec — generates PCMxMaxGod.xcodeproj from this file.
+﻿# XcodeGen spec â€” generates PCMxMaxGod.xcodeproj from this file.
 #
 # Why a generator instead of a checked-in .xcodeproj: project.pbxproj is a
 # dense, order-sensitive format that breaks in ways that are hard to read
@@ -9,7 +9,7 @@
 #   cd ios && xcodegen generate
 #   open PCMxMaxGod.xcodeproj
 
-name: PCMxMaxGod
+name: maxgod
 
 options:
   bundleIdPrefix: com.pcmxmaxgod
@@ -40,11 +40,13 @@ targets:
         excludes:
           - "Info.plist"
           - "*.entitlements"
+      - path: App/Assets.xcassets
+        type: folder
       - path: Shared
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.pcmxmaxgod.app
-        PRODUCT_NAME: PCMxMaxGod
+        PRODUCT_NAME: maxgod
         INFOPLIST_FILE: App/Info.plist
         CODE_SIGN_ENTITLEMENTS: App/App.entitlements
         TARGETED_DEVICE_FAMILY: "1,2"

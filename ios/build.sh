@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 #
-# Build PCMxMaxGod.ipa on a macOS runner.
+# Build maxgod.ipa on a macOS runner.
 #
 # Produces an UNSIGNED .ipa. That is deliberate: signing needs a certificate
 # and a provisioning profile tied to a specific device UDID, which a CI runner
 # does not have. An unsigned ipa can be installed by Sideloadly, AltStore or
-# any resigning tool on the user's machine — which is where the signing
+# any resigning tool on the user's machine â€” which is where the signing
 # identity actually lives.
 #
 # Usage:
@@ -17,8 +17,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BUILD_DIR="$ROOT/build"
 DERIVED="$BUILD_DIR/DerivedData"
-APP_NAME="PCMxMaxGod"
-SCHEME="PCMxMaxGod"
+APP_NAME="maxgod"
+SCHEME="maxgod"
 
 echo "==> toolchain"
 xcodebuild -version
