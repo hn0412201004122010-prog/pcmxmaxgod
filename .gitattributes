@@ -1,0 +1,20 @@
+# Force LF for everything the macOS build touches.
+#
+# Git on Windows defaults to CRLF in the working copy, and a shell script with
+# CRLF line endings fails on macOS with "bad interpreter: /bin/bash^M". The
+# Swift compiler tolerates CRLF, but XcodeGen's YAML parser does not, so the
+# whole tree is pinned to LF.
+
+* text=auto eol=lf
+
+*.sh    text eol=lf
+*.swift text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.plist text eol=lf
+*.md    text eol=lf
+*.py    text eol=lf
+
+*.png   binary
+*.ipa   binary
+*.zip   binary

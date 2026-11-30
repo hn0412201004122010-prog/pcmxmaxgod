@@ -1,0 +1,93 @@
+# XcodeGen spec — generates PCMxMaxGod.xcodeproj from this file.
+#
+# Why a generator instead of a checked-in .xcodeproj: project.pbxproj is a
+# dense, order-sensitive format that breaks in ways that are hard to read
+# (a missing UUID reference surfaces as "cannot find target"). This file is
+# 60 lines of readable YAML and the generated project is reproducible.
+#
+#   brew install xcodegen
+#   cd ios && xcodegen generate
+#   open PCMxMaxGod.xcodeproj
+
+name: PCMxMaxGod
+
+options:
+  bundleIdPrefix: com.pcmxmaxgod
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+    ENABLE_BITCODE: "NO"
+    # Unsigned by default so a build on a CI runner needs no certificate.
+    # A local build sets these back via the signing section in README.
+    CODE_SIGNING_REQUIRED: "NO"
+    CODE_SIGNING_ALLOWED: "NO"
+    CODE_SIGN_IDENTITY: ""
+
+targets:
+
+  # ---------------------------------------------------------------- app
+  PCMxMaxGod:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        excludes:
+          - "Info.plist"
+          - "*.entitlements"
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.pcmxmaxgod.app
+        PRODUCT_NAME: PCMxMaxGod
+        INFOPLIST_FILE: App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: App/App.entitlements
+        TARGETED_DEVICE_FAMILY: "1,2"
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_EMIT_LOC_STRINGS: "YES"
+    dependencies:
+      - target: BroadcastExtension
+        embed: true
+        codeSign: false
+
+  # ---------------------------------------------------------- extension
+  BroadcastExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: BroadcastExtension
+        excludes:
+          - "Info.plist"
+          - "*.entitlements"
+      - path: Shared
+      # Compatibility.swift lives in App/ but the extension needs the same
+      # screen-size accessors, so it is compiled into both targets.
+      - path: App/Compatibility.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.pcmxmaxgod.cast.BroadcastExtension
+        PRODUCT_NAME: BroadcastExtension
+        INFOPLIST_FILE: BroadcastExtension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: BroadcastExtension/BroadcastExtension.entitlements
+        TARGETED_DEVICE_FAMILY: "1,2"
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        # The extension is loaded into the ReplayKit host process; it must not
+        # pull in a UI of its own.
+        SKIP_INSTALL: "YES"
+
+schemes:
+  PCMxMaxGod:
+    build:
+      targets:
+        PCMxMaxGod: all
+    run:
+      config: Release
+    archive:
+      config: Release
