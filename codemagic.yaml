@@ -1,0 +1,90 @@
+# Codemagic CI â€” builds PCMxMaxGod.ipa without owning a Mac.
+#
+# Why this exists: GitHub Actions refuses to give this account a macOS runner
+# (the job is cancelled within a second, while ubuntu-latest runs fine). So the
+# build moves to Codemagic, which has a free tier that includes macOS machines.
+#
+# Setup (once):
+#   1. codemagic.io â†’ Sign up with GitHub
+#   2. Add application â†’ pick pcmxmaxgod
+#   3. Codemagic reads this file automatically
+#   4. Start build â†’ download the .ipa from Artifacts
+#
+# No signing certificate is configured on purpose. The artifact is unsigned and
+# gets signed on the user's machine with Sideloadly / AltStore, where the Apple
+# ID and device UDID actually live.
+
+workflows:
+  ios-unsigned:
+    name: Build unsigned IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      xcode: latest
+      vars:
+        APP_NAME: PCMxMaxGod
+    scripts:
+      - name: Show toolchain
+        script: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          sw_vers
+
+      - name: Install xcodegen
+        script: |
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen
+          fi
+          xcodegen --version
+
+      - name: Generate Xcode project
+        script: |
+          cd ios
+          xcodegen generate
+          ls -la
+
+      - name: Build archive
+        script: |
+          cd ios
+          xcodebuild \
+            -project PCMxMaxGod.xcodeproj \
+            -scheme PCMxMaxGod \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build/DerivedData \
+            -archivePath build/PCMxMaxGod.xcarchive \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGN_ENTITLEMENTS="" \
+            ONLY_ACTIVE_ARCH=NO \
+            ARCHS=arm64 \
+            archive
+
+      - name: Package IPA
+        script: |
+          set -euo pipefail
+          cd ios
+          APP="build/PCMxMaxGod.xcarchive/Products/Applications/PCMxMaxGod.app"
+          if [ ! -d "$APP" ]; then
+            echo "app bundle missing â€” dumping archive tree"
+            find build/PCMxMaxGod.xcarchive -maxdepth 4 -print
+            exit 1
+          fi
+          rm -rf build/Payload build/PCMxMaxGod.ipa
+          mkdir -p build/Payload
+          cp -R "$APP" build/Payload/
+          cd build
+          zip -qry PCMxMaxGod.ipa Payload
+          ls -lh PCMxMaxGod.ipa
+          unzip -l PCMxMaxGod.ipa | head -30
+
+    artifacts:
+      - ios/build/PCMxMaxGod.ipa
+      - ios/build/xcodebuild.log
+
+    publishing:
+      email:
+        notify:
+          success: true
+          failure: true
