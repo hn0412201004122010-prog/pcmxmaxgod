@@ -1,0 +1,16 @@
+name: Mac label probe
+on:
+  workflow_dispatch:
+jobs:
+  m13:
+    runs-on: macos-13
+    steps:
+      - run: echo mac13
+  m15:
+    runs-on: macos-15
+    steps:
+      - run: echo mac15
+  mlatest:
+    runs-on: macos-latest
+    steps:
+      - run: echo mlatest
